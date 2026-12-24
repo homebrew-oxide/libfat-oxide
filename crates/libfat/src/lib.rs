@@ -5,3 +5,18 @@
 
 #![no_std]
 #![forbid(unsafe_code)]
+
+extern crate alloc;
+
+#[cfg(test)]
+extern crate std;
+
+mod device;
+mod error;
+mod layout;
+mod partition;
+
+pub use device::{BlockDevice, DeviceError};
+pub use error::{Error, Result};
+pub use layout::FatKind;
+pub use partition::{Partition, partitions};
