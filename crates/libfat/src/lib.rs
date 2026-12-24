@@ -22,6 +22,8 @@ mod partition;
 mod system;
 mod table;
 mod time;
+mod volume;
+mod volumes;
 
 pub use device::{BlockDevice, DeviceError};
 pub use directory::{Attributes, DirEntry, Metadata};
@@ -31,3 +33,5 @@ pub use layout::FatKind;
 pub use partition::{Partition, partitions};
 pub use system::{DirHandle, FileSystem, MountOptions, Space};
 pub use time::DateTime;
+pub use volume::{Directory, File, Lock, SeekFrom, Volume};
+pub use volumes::Volumes;
