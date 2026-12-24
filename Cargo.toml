@@ -12,14 +12,14 @@ repository = "https://github.com/homebrew-oxide/libfat-oxide"
 
 [workspace.dependencies]
 bitflags = "2"
-calico = { path = "../calico-oxide/crates/calico" }
+calico = { git = "https://github.com/homebrew-oxide/calico-oxide" }
 libfat = { path = "crates/libfat" }
 libfat-nds = { path = "crates/libfat-nds" }
 libfat-ogc = { path = "crates/libfat-ogc" }
-nds = { path = "../libnds-oxide/crates/nds" }
-nds7 = { path = "../libnds-oxide/crates/nds7" }
-ogc = { path = "../libogc-oxide/crates/ogc" }
-ogc-sd = { path = "../libogc-oxide/crates/ogc-sd" }
+nds = { git = "https://github.com/homebrew-oxide/libnds-oxide" }
+nds7 = { git = "https://github.com/homebrew-oxide/libnds-oxide" }
+ogc = { git = "https://github.com/homebrew-oxide/libogc-oxide" }
+ogc-sd = { git = "https://github.com/homebrew-oxide/libogc-oxide" }
 
 [workspace.lints.rust]
 unsafe_op_in_unsafe_fn = "deny"

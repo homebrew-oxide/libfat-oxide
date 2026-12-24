@@ -1,0 +1,15 @@
+{
+  "arch": "powerpc",
+  "data-layout": "E-m:e-p:32:32-Fn32-i64:64-n32",
+  "target-endian": "big",
+  "target-pointer-width": 32,
+  "max-atomic-width": 32,
+  "llvm-target": "powerpc-unknown-eabi",
+  "cpu": "750",
+  "os": "none",
+  "linker-flavor": "ld.lld",
+  "linker": "rust-lld",
+  "panic-strategy": "abort",
+  "relocation-model": "static",
+  "executables": true
+}
