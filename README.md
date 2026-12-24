@@ -29,13 +29,16 @@ The crates are `no_std`, need a heap and have no `unsafe` code.
 You need:
 
 - [rustup](https://rustup.rs/). It reads `rust-toolchain.toml` and installs the nightly toolchain that the project names.
-- `elf2dol` from the devkitPro package `gamecube-tools`, for the GameCube and Wii.
-- `ndstool` from the devkitPro package `ndstool`, for the DS.
+- `elf2dol` from [gamecube-tools-oxide](https://github.com/homebrew-oxide/gamecube-tools-oxide), for the GameCube and Wii.
+- `ndstool` from [ndstool-oxide](https://github.com/homebrew-oxide/ndstool-oxide), for the DS. devkitPro is not needed.
 
-The crates are not on crates.io. Dependencies are paths, so these repositories have to lie in the same folder as your project:
+```sh
+# elf2dol and ndstool, into ~/.cargo/bin
+cargo install --locked --git https://github.com/homebrew-oxide/gamecube-tools-oxide elf2dol
+cargo install --locked --git https://github.com/homebrew-oxide/ndstool-oxide ndstool
+```
 
-- For the GameCube and Wii: `libfat-oxide` and [libogc-oxide](https://github.com/homebrew-oxide/libogc-oxide).
-- For the DS: `libfat-oxide`, [libnds-oxide](https://github.com/homebrew-oxide/libnds-oxide) and [calico-oxide](https://github.com/homebrew-oxide/calico-oxide).
+The crates are not on crates.io. A program takes them from GitHub. [Getting started](docs/getting-started.md) shows the lines for each console.
 
 ## Quick start
 
@@ -121,7 +124,9 @@ The library is tested with the SD card of the Wii in Dolphin and with a flash ca
 cargo test
 ```
 
-The tests run on your computer and need no console. This repository uses all of the libraries above, and Cargo looks for them before it runs anything.
+The tests run on your computer and need no console.
+
+To build against local checkouts of libogc-oxide, libnds-oxide or calico-oxide, pass `cargo --config <file>` with a `[patch."https://github.com/homebrew-oxide/<name>"]` table for each that names the paths of its crates, and do not commit the resulting `Cargo.lock`.
 
 ## Built with
 

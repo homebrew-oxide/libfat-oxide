@@ -10,8 +10,7 @@ This page shows how a program gets to the files on a card or disk. Pick the sect
 ## Files on the GameCube and Wii
 
 1. Set up a project as the [guide of libogc-oxide](https://github.com/homebrew-oxide/libogc-oxide/blob/main/docs/getting-started.md) shows.
-2. Clone this repository next to it.
-3. Change these parts of `my-app/Cargo.toml`:
+2. Change these parts of `my-app/Cargo.toml`:
 
    ```toml
    [features]
@@ -19,11 +18,11 @@ This page shows how a program gets to the files on a card or disk. Pick the sect
    wii = ["ogc/wii", "libfat-ogc/wii"]
 
    [dependencies]
-   libfat-ogc = { path = "../libfat-oxide/crates/libfat-ogc" }
-   ogc = { path = "../libogc-oxide/crates/ogc" }
+   libfat-ogc = { git = "https://github.com/homebrew-oxide/libfat-oxide" }
+   ogc = { git = "https://github.com/homebrew-oxide/libogc-oxide" }
    ```
 
-4. Take `src/main.rs` from the [quick start](../README.md#quick-start), build it and pack it.
+3. Take `src/main.rs` from the [quick start](../README.md#quick-start), build it and pack it.
 
 `libfat_ogc::mount_all` mounts every volume that it finds and returns their names:
 
@@ -53,16 +52,15 @@ In Dolphin, turn on **Insert SD Card** in the settings of the Wii. A GameCube pr
 ## Files on the DS
 
 1. Set up a project as the [guide of libnds-oxide](https://github.com/homebrew-oxide/libnds-oxide/blob/main/docs/getting-started.md) shows. Its ARM7 program serves the cards.
-2. Clone this repository next to it.
-3. Add the crate to `my-game/arm9/Cargo.toml`:
+2. Add the crate to `my-game/arm9/Cargo.toml`:
 
    ```toml
    [dependencies]
-   libfat-nds = { path = "../../libfat-oxide/crates/libfat-nds" }
-   nds = { path = "../../libnds-oxide/crates/nds" }
+   libfat-nds = { git = "https://github.com/homebrew-oxide/libfat-oxide" }
+   nds = { git = "https://github.com/homebrew-oxide/libnds-oxide" }
    ```
 
-4. Use this `my-game/arm9/src/main.rs`, build it and pack it. It counts how often it was started:
+3. Use this `my-game/arm9/src/main.rs`, build it and pack it. It counts how often it was started:
 
 ```rust
 #![no_std]
@@ -180,9 +178,12 @@ More parts of the crate help here:
 | [`files`](../examples/files/src/main.rs) | GameCube and Wii. Without a card it uses a small disk in memory |
 | [`files-arm9`](../examples/files-nds/arm9/src/main.rs) and [`files-arm7`](../examples/files-nds/arm7/src/main.rs) | DS and DSi |
 
-They write, list, read and delete files. Building them needs [all libraries](../README.md#install) next to this repository, whatever the console. In the folder of this repository:
+They write, list, read and delete files:
 
 ```sh
+git clone https://github.com/homebrew-oxide/libfat-oxide
+cd libfat-oxide
+
 # GameCube. Add --features files/wii for the Wii.
 cargo build-ppc --release
 elf2dol target/powerpc-nintendo-eabi/release/files files.dol
