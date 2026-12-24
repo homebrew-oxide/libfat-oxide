@@ -55,7 +55,9 @@ fn interrupt(
 #[test]
 fn an_interruption_only_wastes_space() {
     for format in FORMATS {
-        interrupt(format.image(), everything, |image| drop(format.check(image).unwrap()));
+        interrupt(format.image(), everything, |image| {
+            format.check(image).unwrap();
+        });
     }
 }
 
@@ -71,7 +73,9 @@ fn chains_grow_from_their_end() {
     let extend = |volume: &Volume<Disk>| {
         volume.open("file", &OpenOptions::new().append(true))?.write_all(&[2; 20 * SECTOR])
     };
-    interrupt(image, extend, |image| drop(format.check(image).unwrap()));
+    interrupt(image, extend, |image| {
+        format.check(image).unwrap();
+    });
 }
 
 #[test]
