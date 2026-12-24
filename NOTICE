@@ -1,0 +1,7 @@
+libfat-oxide is a Rust rewrite of libfat.
+
+Upstream: https://github.com/devkitPro/libfat
+Based on commit: 154f7829d43421754085877d533d66743d42619a
+
+This is an altered version and not the original software. The upstream
+license and copyright notices apply and are kept in LICENSE.
