@@ -1,0 +1,10 @@
+# Each processor builds only the packages that are for it.
+[alias]
+build-ppc = "build -Zjson-target-spec --target ../libogc-oxide/targets/powerpc-nintendo-eabi.json -Zbuild-std=core,alloc -Zbuild-std-features=compiler-builtins-mem -p libfat -p libfat-ogc -p files"
+build-arm9 = "build --target armv5te-none-eabi -Zbuild-std=core,alloc -Zbuild-std-features=compiler-builtins-mem -p libfat -p libfat-nds -p files-arm9"
+# The memory of the ARM7 only holds all servers when the code is small. The GBA has the same processor.
+build-arm7 = "build --target thumbv4t-none-eabi --config profile.release.opt-level='s' --config profile.dev.opt-level='s' --config profile.dev.lto='fat' --config profile.dev.package.'*'.debug-assertions=false --config profile.dev.package.'*'.overflow-checks=false -Zbuild-std=core,alloc -Zbuild-std-features=compiler-builtins-mem -p libfat -p files-arm7"
+
+# Equal functions may not be merged, because DSi code lives in memory that is not there in DS mode.
+[target.thumbv4t-none-eabi]
+rustflags = ["-Zmerge-functions=disabled"]

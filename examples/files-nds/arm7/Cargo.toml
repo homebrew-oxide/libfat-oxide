@@ -1,0 +1,10 @@
+[package]
+name = "files-arm7"
+description = "Serves the ARM9 of files"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+nds7.workspace = true

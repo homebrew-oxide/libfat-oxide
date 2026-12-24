@@ -1,0 +1,15 @@
+[package]
+name = "files"
+description = "Writes, lists, reads and deletes files on the GameCube and Wii"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[features]
+# Builds for the Wii. Without it the example targets the GameCube.
+wii = ["libfat-ogc/wii", "ogc/wii"]
+
+[dependencies]
+libfat-ogc.workspace = true
+ogc.workspace = true

@@ -1,6 +1,8 @@
 [workspace]
 resolver = "3"
-members = ["crates/*"]
+members = ["crates/*", "examples/files", "examples/files-nds/*"]
+# Each example builds for one of the consoles only.
+default-members = ["crates/*"]
 
 [workspace.package]
 version = "0.1.0"
@@ -12,6 +14,10 @@ repository = "https://github.com/homebrew-oxide/libfat-oxide"
 bitflags = "2"
 calico = { path = "../calico-oxide/crates/calico" }
 libfat = { path = "crates/libfat" }
+libfat-nds = { path = "crates/libfat-nds" }
+libfat-ogc = { path = "crates/libfat-ogc" }
+nds = { path = "../libnds-oxide/crates/nds" }
+nds7 = { path = "../libnds-oxide/crates/nds7" }
 ogc = { path = "../libogc-oxide/crates/ogc" }
 ogc-sd = { path = "../libogc-oxide/crates/ogc-sd" }
 

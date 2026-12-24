@@ -1,0 +1,11 @@
+[package]
+name = "files-arm9"
+description = "Writes, lists, reads and deletes files on the DS and DSi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+libfat-nds.workspace = true
+nds.workspace = true
