@@ -2,8 +2,11 @@
 // SPDX-FileCopyrightText: Copyright (c) 2006 Michael "Chishm" Chisholm
 
 use alloc::boxed::Box;
+use alloc::vec;
 use alloc::vec::Vec;
 use core::fmt;
+
+use crate::{Error, Result};
 
 /// A block device could not read or write.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -39,6 +42,17 @@ pub trait BlockDevice {
 
     /// Writes consecutive sectors. When this returns, the device has them.
     fn write(&mut self, sector: u32, data: &[u8]) -> Result<(), DeviceError>;
+}
+
+/// Reads one sector.
+pub(crate) fn read_sector(device: &mut impl BlockDevice, sector: u32) -> Result<Vec<u8>> {
+    let size = device.sector_size();
+    if !(512..=4096).contains(&size) || !size.is_power_of_two() {
+        return Err(Error::Device);
+    }
+    let mut data = vec![0; size];
+    device.read(sector, &mut data)?;
+    Ok(data)
 }
 
 macro_rules! forward {

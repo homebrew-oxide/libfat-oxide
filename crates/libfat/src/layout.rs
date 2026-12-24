@@ -3,9 +3,9 @@
 
 //! Where the parts of a volume are, as its boot sector says.
 
-use alloc::vec;
 use core::ops::Range;
 
+use crate::device::read_sector;
 use crate::partition::{u16_at, u32_at};
 use crate::{BlockDevice, Error, Result};
 
@@ -64,9 +64,7 @@ fn is_boot_sector(sector: &[u8]) -> bool {
 impl Layout {
     /// Reads the boot sector at the start of a volume.
     pub fn read(device: &mut impl BlockDevice, start: u32) -> Result<Self> {
-        let mut sector = vec![0; device.sector_size()];
-        device.read(start, &mut sector)?;
-        Self::parse(&sector, start)
+        Self::parse(&read_sector(device, start)?, start)
     }
 
     /// Understands a boot sector of a device with sectors of the same size.

@@ -3,9 +3,9 @@
 
 //! Finds the volumes on a device.
 
-use alloc::vec;
 use alloc::vec::Vec;
 
+use crate::device::read_sector;
 use crate::layout::Layout;
 use crate::{BlockDevice, Error, Result};
 
@@ -58,8 +58,7 @@ fn is_extended(partition: &Partition) -> bool {
 /// Lists the partitions of a device with a partition table (MBR), logical ones after the entry
 /// that contains them.
 pub fn partitions(device: &mut impl BlockDevice) -> Result<Vec<Partition>> {
-    let mut sector = vec![0; device.sector_size()];
-    device.read(0, &mut sector)?;
+    let mut sector = read_sector(device, 0)?;
     let mut found = Vec::new();
     for primary in entries(&sector.clone(), 0) {
         if !is_extended(&primary) {
