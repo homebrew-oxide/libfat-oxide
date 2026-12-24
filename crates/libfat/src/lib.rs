@@ -16,8 +16,10 @@ mod device;
 mod error;
 mod layout;
 mod partition;
+mod time;
 
 pub use device::{BlockDevice, DeviceError};
 pub use error::{Error, Result};
 pub use layout::FatKind;
 pub use partition::{Partition, partitions};
+pub use time::DateTime;
