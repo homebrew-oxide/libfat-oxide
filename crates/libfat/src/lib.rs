@@ -15,6 +15,7 @@ mod cache;
 mod device;
 mod error;
 mod layout;
+mod name;
 mod partition;
 mod time;
 
