@@ -1,0 +1,19 @@
+[package]
+name = "libfat-ogc"
+description = "FAT volumes on the SD cards and USB disks of the GameCube and Wii"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+# Adds the devices of the Wii. Without it the crate targets the GameCube.
+wii = ["ogc/wii", "ogc-sd/wii"]
+
+[lints]
+workspace = true
+
+[dependencies]
+libfat.workspace = true
+ogc.workspace = true
+ogc-sd.workspace = true
