@@ -2,6 +2,21 @@
 // SPDX-FileCopyrightText: Copyright (c) 2006 - 2012 Michael "Chishm" Chisholm, Dave "WinterMute" Murphy
 
 //! FAT12, FAT16 and FAT32 volumes on any block device.
+//!
+//! ```
+//! use libfat::{BlockDevice, MountOptions, OpenOptions, Volume};
+//!
+//! fn add_score(device: impl BlockDevice) -> libfat::Result {
+//!     let volume = Volume::mount(device, &MountOptions::DEFAULT)?;
+//!     let mut scores = volume.open("/scores.txt", &OpenOptions::new().append(true).create(true))?;
+//!     scores.write_all(b"1200\n")?;
+//!     scores.close()?;
+//!     volume.unmount()
+//! }
+//! ```
+//!
+//! [`Volumes`] gives volumes names, for paths such as `sd:/scores.txt`. [`FileSystem`] is for code
+//! that connects a volume to another interface.
 
 #![no_std]
 #![forbid(unsafe_code)]
