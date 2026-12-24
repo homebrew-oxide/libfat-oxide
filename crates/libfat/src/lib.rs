@@ -13,14 +13,21 @@ extern crate std;
 
 mod cache;
 mod device;
+mod directory;
 mod error;
+mod files;
 mod layout;
 mod name;
 mod partition;
+mod system;
+mod table;
 mod time;
 
 pub use device::{BlockDevice, DeviceError};
+pub use directory::{Attributes, DirEntry, Metadata};
 pub use error::{Error, Result};
+pub use files::{FileHandle, OpenOptions};
 pub use layout::FatKind;
 pub use partition::{Partition, partitions};
+pub use system::{DirHandle, FileSystem, MountOptions, Space};
 pub use time::DateTime;

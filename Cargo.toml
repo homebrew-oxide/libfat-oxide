@@ -8,6 +8,9 @@ edition = "2024"
 license = "BSD-3-Clause"
 repository = "https://github.com/homebrew-oxide/libfat-oxide"
 
+[workspace.dependencies]
+bitflags = "2"
+
 [workspace.lints.rust]
 unsafe_op_in_unsafe_fn = "deny"
 
